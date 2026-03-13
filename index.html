@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Find Singles Near You</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f0f0f,#1b1b1b);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+.container{
+width:92%;
+max-width:420px;
+background:#1a1a1a;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 30px rgba(255,0,85,0.4);
+animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+margin-bottom:15px;
+color:#ff2e63;
+}
+
+.progress{
+width:100%;
+background:#333;
+height:8px;
+border-radius:10px;
+margin-bottom:25px;
+overflow:hidden;
+}
+
+.bar{
+height:8px;
+background:#ff2e63;
+width:30%;
+transition:0.3s;
+}
+
+h1{
+font-size:24px;
+margin-bottom:12px;
+color:#ff2e63;
+}
+
+p{
+font-size:15px;
+opacity:0.9;
+margin-bottom:25px;
+}
+
+.btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:40px;
+background:#ff2e63;
+color:white;
+font-size:18px;
+margin:8px 0;
+font-weight:bold;
+cursor:pointer;
+transition:0.25s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:#ff4f7a;
+}
+
+.step{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.features{
+text-align:left;
+margin-bottom:20px;
+}
+
+.features li{
+margin:6px 0;
+font-size:14px;
+}
+
+.loader{
+border:5px solid #eee;
+border-top:5px solid #ff2e63;
+border-radius:50%;
+width:45px;
+height:45px;
+animation:spin 1s linear infinite;
+margin:20px auto;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+.footer{
+margin-top:15px;
+font-size:11px;
+opacity:0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">Local Dating</div>
+
+<div class="progress">
+<div class="bar" id="progress"></div>
+</div>
+
+<!-- STEP 1 -->
+
+<div class="step active" id="step1">
+
+<h1>Are You Over 18?</h1>
+
+<p>This dating community is strictly for adults.</p>
+
+<ul class="features">
+<li>✔ Meet singles near you</li>
+<li>✔ 100% free registration</li>
+<li>✔ Private & secure chat</li>
+</ul>
+
+<button class="btn" onclick="nextStep(2,60)">YES</button>
+<button class="btn" onclick="alert('You must be 18+')">NO</button>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div class="step" id="step2">
+
+<h1>What Are You Looking For?</h1>
+
+<p>Select your preference below.</p>
+
+<button class="btn" onclick="nextStep(3,100)">Serious Relationship</button>
+<button class="btn" onclick="nextStep(3,100)">Casual Dating</button>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div class="step" id="step3">
+
+<h1>One Last Question</h1>
+
+<p>Do you agree to respect other members' privacy?</p>
+
+<button class="btn" onclick="finalStep()">I Agree</button>
+
+</div>
+
+<!-- LOADING -->
+
+<div class="step" id="loading">
+
+<h1>Finding Matches...</h1>
+
+<div class="loader"></div>
+
+<p>Checking profiles near your location.</p>
+
+</div>
+
+<div class="footer">
+100% Private | Secure Connection
+</div>
+
+</div>
+
+<script>
+
+const CPA_LINK="https://tr.cpatrackmaster.com/redirect?aff_id=2006&offer_id=74";
+
+function nextStep(step,progress){
+
+document.querySelectorAll('.step').forEach(el=>el.classList.remove('active'));
+
+document.getElementById("step"+step).classList.add("active");
+
+document.getElementById("progress").style.width=progress+"%";
+
+}
+
+function finalStep(){
+
+document.querySelectorAll('.step').forEach(el=>el.classList.remove('active'));
+
+document.getElementById("loading").classList.add("active");
+
+setTimeout(function(){
+
+window.location.href=CPA_LINK;
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
